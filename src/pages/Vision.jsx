@@ -3,13 +3,13 @@ import styles from './Vision.module.css'
 
 const RED = '#E53935'
 const RED_DARK = '#C62828'
-const DARK = '#111111'
+const RED_MID = '#D32F2F'
 
 const nodes = [
   {
     id: 'center',
     label: 'Kevin for VP Prod',
-    x: 50, y: 58,
+    x: 50, y: 44,
     tier: 0,
     color: RED,
     desc: 'Two core pillars drive my vision as VP Prod 1. Building a tighter community within the team, and 2. making sure communication actually stays consistent throughout the year.',
@@ -17,7 +17,7 @@ const nodes = [
   {
     id: 'community',
     label: 'Community',
-    x: 27, y: 44,
+    x: 27, y: 30,
     tier: 1,
     parent: 'center',
     color: RED,
@@ -26,7 +26,7 @@ const nodes = [
   {
     id: 'communication',
     label: 'Communication',
-    x: 73, y: 44,
+    x: 73, y: 30,
     tier: 1,
     parent: 'center',
     color: RED_DARK,
@@ -36,7 +36,7 @@ const nodes = [
   {
     id: 'director-bonds',
     label: 'Director Relationships',
-    x: 10, y: 26,
+    x: 10, y: 12,
     tier: 2,
     parent: 'community',
     color: RED,
@@ -45,7 +45,7 @@ const nodes = [
   {
     id: 'exec-involvement',
     label: 'Exec Involvement',
-    x: 9, y: 60,
+    x: 9, y: 46,
     tier: 2,
     parent: 'community',
     color: RED,
@@ -54,7 +54,7 @@ const nodes = [
   {
     id: 'team-culture',
     label: 'Team Culture',
-    x: 30, y: 22,
+    x: 30, y: 8,
     tier: 2,
     parent: 'community',
     color: RED,
@@ -63,7 +63,7 @@ const nodes = [
   {
     id: 'active-presence',
     label: 'Active Presence',
-    x: 28, y: 72,
+    x: 28, y: 58,
     tier: 2,
     parent: 'community',
     color: RED,
@@ -73,7 +73,7 @@ const nodes = [
   {
     id: 'check-ins',
     label: 'Weekly Check-ins',
-    x: 70, y: 22,
+    x: 70, y: 8,
     tier: 2,
     parent: 'communication',
     color: RED_DARK,
@@ -82,7 +82,7 @@ const nodes = [
   {
     id: 'feedback',
     label: 'Open Feedback',
-    x: 91, y: 60,
+    x: 91, y: 46,
     tier: 2,
     parent: 'communication',
     color: RED_DARK,
@@ -91,7 +91,7 @@ const nodes = [
   {
     id: 'updates',
     label: 'Consistent Updates',
-    x: 72, y: 72,
+    x: 72, y: 58,
     tier: 2,
     parent: 'communication',
     color: RED_DARK,
@@ -100,11 +100,48 @@ const nodes = [
   {
     id: 'team-syncs',
     label: 'Team Bonding',
-    x: 91, y: 28,
+    x: 91, y: 12,
     tier: 2,
     parent: 'communication',
     color: RED_DARK,
     desc: 'Monthly workshops/hangouts for the whole team to bond and align on what we are working toward.',
+  },
+  // Resources
+  {
+    id: 'resources',
+    label: 'Resources',
+    x: 50, y: 62,
+    tier: 1,
+    parent: 'center',
+    color: RED_MID,
+    desc: 'Directors should never feel unprepared. I want to make sure the team always has what they need, whether that is gear, references, or material from people who have done this before.',
+  },
+  {
+    id: 'gear',
+    label: 'Camera & Tripod',
+    x: 18, y: 77,
+    tier: 2,
+    parent: 'resources',
+    color: RED_MID,
+    desc: 'I will provide my personal camera and tripod for shoots so directors always have solid gear available and never have to worry about not having equipment.',
+  },
+  {
+    id: 'prev-resources',
+    label: 'Past Director Materials',
+    x: 50, y: 77,
+    tier: 2,
+    parent: 'resources',
+    color: RED_MID,
+    desc: 'I will share templates, guides, and notes from previous directors so new directors can learn from what has already been done and hit the ground running.',
+  },
+  {
+    id: 'prep',
+    label: 'Always Prepared',
+    x: 82, y: 77,
+    tier: 2,
+    parent: 'resources',
+    color: RED_MID,
+    desc: 'Between shared gear and a library of past resources, my goal is that no director ever walks into a shoot or project feeling underprepared.',
   },
 ]
 
@@ -119,6 +156,10 @@ const edges = [
   { from: 'communication', to: 'feedback' },
   { from: 'communication', to: 'updates' },
   { from: 'communication', to: 'team-syncs' },
+  { from: 'center', to: 'resources' },
+  { from: 'resources', to: 'gear' },
+  { from: 'resources', to: 'prev-resources' },
+  { from: 'resources', to: 'prep' },
 ]
 
 function getNode(id) { return nodes.find(n => n.id === id) }
@@ -129,6 +170,7 @@ function isConnected(nodeId, hoveredId) {
 }
 
 function tooltipSide(node) {
+  if (node.y > 74) return 'top'
   if (node.x < 40) return 'right'
   if (node.x > 60) return 'left'
   return 'bottom'
