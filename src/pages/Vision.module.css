@@ -1,0 +1,217 @@
+/* ── Page shell ── */
+.page {
+  position: relative;
+  height: calc(100vh - 60px);
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* ── Title ── */
+.titleBlock {
+  position: absolute;
+  top: 2rem;
+  left: 2.5rem;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.heading {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #111;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.sub {
+  margin-top: 0.3rem;
+  font-size: 0.82rem;
+  color: #aaa;
+  font-weight: 400;
+}
+
+/* ── Info bar ── */
+.infoBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 2rem;
+  background: #fff;
+  border-top: 1px solid #e5e5e5;
+  z-index: 30;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+
+.infoBarVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.infoLabel {
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.infoDesc {
+  font-size: 0.8rem;
+  color: #666;
+  line-height: 1.4;
+}
+
+/* ── Canvas ── */
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* ── SVG edges ── */
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ── Node wrapper ── */
+.nodeWrap {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: opacity 0.25s;
+}
+
+.nodeDim {
+  opacity: 0.2;
+}
+
+/* Glow */
+.glow {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--c) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+}
+
+.nodeHov .glow {
+  opacity: 0.12;
+  transform: scale(1.6);
+}
+
+/* ── Circles ── */
+.circle {
+  position: relative;
+  border-radius: 50%;
+  border: 2px solid var(--c);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+  text-align: center;
+}
+
+.nodeHov .circle {
+  transform: scale(1.18);
+  background: color-mix(in srgb, var(--c) 8%, #fff);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 15%, transparent);
+}
+
+.tier0 { width: 120px; height: 120px; }
+.tier1 { width: 100px; height: 100px; }
+.tier2 { width: 86px; height: 86px; }
+
+.nodeLabel {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--c);
+  line-height: 1.35;
+  text-align: center;
+  padding: 0 10px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tier0 .nodeLabel { font-size: 0.72rem; }
+.tier1 .nodeLabel { font-size: 0.68rem; }
+
+/* ── Tooltip ── */
+.tooltip {
+  position: absolute;
+  width: 210px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-left: 3px solid var(--c);
+  border-radius: 8px;
+  padding: 10px 12px;
+  z-index: 40;
+  pointer-events: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.tooltip strong {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--c);
+  margin-bottom: 5px;
+}
+
+.tooltip p {
+  font-size: 0.7rem;
+  color: #555;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Tooltip positions */
+.tip-right  {
+  left: calc(100% + 14px);
+  top: 50%;
+  transform: translateY(-50%);
+  animation: fadeRight 0.15s ease;
+}
+.tip-left   {
+  right: calc(100% + 14px);
+  top: 50%;
+  transform: translateY(-50%);
+  animation: fadeLeft 0.15s ease;
+}
+.tip-bottom {
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  animation: fadeDown 0.15s ease;
+}
+
+@keyframes fadeRight {
+  from { opacity: 0; transform: translateY(-50%) translateX(-6px); }
+  to   { opacity: 1; transform: translateY(-50%) translateX(0); }
+}
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateY(-50%) translateX(6px); }
+  to   { opacity: 1; transform: translateY(-50%) translateX(0); }
+}
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateX(-50%) translateY(-6px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
